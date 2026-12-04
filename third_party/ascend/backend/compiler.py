@@ -1176,6 +1176,8 @@ def linalg_to_bin_enable_npu_compile_910_95(linalg: str, metadata, opt):
             if metadata.get("parallel_mode") == "mix_simd_simt":
                 num_warps = metadata.get("num_warps") or opt.num_warps
                 _compile_option_list += [f"--num-warps={num_warps}"]
+                warp_size = metadata.get("warp_size") or opt.warp_size
+                _compile_option_list += [f"--threads-per-warp={warp_size}"]
             if getattr(opt, "enable_tla_mode", False):
                 _compile_option_list += ["--enable-tla-mode=true"]
             _compile_option_list += _full_row_copy_compile_options(metadata, npu_compiler_path)
